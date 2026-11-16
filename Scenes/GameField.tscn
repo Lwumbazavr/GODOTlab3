@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://b5d54ykolkgg"]
+
+[ext_resource type="Script" uid="uid://b5pgm8uoidynh" path="res://Scripts/GameField.cs" id="1"]
+[ext_resource type="PackedScene" path="res://Scenes/Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://Scenes/Core.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://Scenes/BasicTower.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://Scenes/PoisonTower.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://Scenes/FreezeTower.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://Scenes/EnemyTurret.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://Scenes/Crawler.tscn" id="8"]
+
+[sub_resource type="StandardMaterial3D" id="FloorMaterial"]
+albedo_color = Color(0.12, 0.16, 0.18, 1)
+roughness = 0.95
+
+[sub_resource type="PlaneMesh" id="FloorMesh"]
+size = Vector2(42, 42)
+
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(42, 0.3, 42)
+
+[node name="GameField" type="Node3D" unique_id=1590864571]
+script = ExtResource("1")
+PlayerScene = ExtResource("2")
+CoreScene = ExtResource("3")
+BasicTowerScene = ExtResource("4")
+PoisonTowerScene = ExtResource("5")
+FreezeTowerScene = ExtResource("6")
+EnemyTurretScene = ExtResource("7")
+CrawlerScene = ExtResource("8")
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1634558389]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1773800800]
+material_override = SubResource("FloorMaterial")
+mesh = SubResource("FloorMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=810474529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+shape = SubResource("FloorShape")

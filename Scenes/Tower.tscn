@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://i3p8pt6l0ve6"]
+
+[ext_resource type="Script" uid="uid://8hi76ufwholg" path="res://Components/HealthComponent.cs" id="1_4yjk7"]
+[ext_resource type="Script" uid="uid://jkajmbj8pkqw" path="res://Components/ShootComponent.cs" id="2_tpt2e"]
+[ext_resource type="PackedScene" uid="uid://bdqrvi88ou3c5" path="res://Scenes/bullet.tscn" id="3_xyfrd"]
+[ext_resource type="Script" uid="uid://cih8fkysvuge3" path="res://Components/VisibilityComponent.cs" id="4_xyfrd"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xrivr"]
+radius = 0.7128906
+height = 2.3684082
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tpt2e"]
+albedo_color = Color(0.31082344, 0.7187577, 5.7756904e-07, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4yjk7"]
+top_radius = 0.3
+bottom_radius = 0.9
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_il7y0"]
+radius = 10.714844
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_xyfrd"]
+top_radius = 0.2
+height = 1.5
+
+[node name="Tower" type="CharacterBody3D" unique_id=1498506364 groups=["Tower"]]
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2018510736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17785645, 0)
+shape = SubResource("CapsuleShape3D_xrivr")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=835663416]
+script = ExtResource("1_4yjk7")
+MaxHealth = 20.0
+metadata/_custom_type_script = "uid://8hi76ufwholg"
+
+[node name="Node3D" type="Node3D" parent="." unique_id=447992403]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" unique_id=1757695677]
+material_override = SubResource("StandardMaterial3D_tpt2e")
+mesh = SubResource("CylinderMesh_4yjk7")
+
+[node name="VisibilityComponent" type="Area3D" parent="." unique_id=483870538 node_paths=PackedStringArray("ShootComponent")]
+collision_mask = 2
+script = ExtResource("4_xyfrd")
+ShootComponent = NodePath("../ShootComponent")
+metadata/_custom_type_script = "uid://cih8fkysvuge3"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VisibilityComponent" unique_id=1923711284]
+shape = SubResource("CylinderShape3D_il7y0")
+
+[node name="ShootComponent" type="Node3D" parent="." unique_id=1281304826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1731656, 0.09254849)
+script = ExtResource("2_tpt2e")
+BulletScene = ExtResource("3_xyfrd")
+metadata/_custom_type_script = "uid://jkajmbj8pkqw"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ShootComponent" unique_id=2057685069]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.49247515, -0.5962849)
+mesh = SubResource("CylinderMesh_xyfrd")
+
+[connection signal="body_entered" from="VisibilityComponent" to="VisibilityComponent" method="OnBodyEntered"]
+[connection signal="body_exited" from="VisibilityComponent" to="VisibilityComponent" method="OnBodyExited"]

@@ -1,0 +1,49 @@
+[gd_scene load_steps=10 format=3]
+[ext_resource type="Script" path="res://Components/HealthComponent.cs" id="1"]
+[ext_resource type="Script" path="res://Components/MoveComponent.cs" id="2"]
+[ext_resource type="Script" path="res://Components/VisibilityComponent.cs" id="3"]
+[ext_resource type="Script" path="res://Components/DamagingComponent.cs" id="4"]
+[sub_resource type="SphereShape3D" id="BodyShape"]
+radius = 0.82
+[sub_resource type="SphereMesh" id="BodyMesh"]
+radius = 0.68
+height = 1.36
+[sub_resource type="StandardMaterial3D" id="Mat"]
+albedo_color = Color(0.95, 0.12, 0.12, 1)
+[sub_resource type="SphereShape3D" id="DetectionRange"]
+radius = 40.0
+[sub_resource type="SphereShape3D" id="ContactRange"]
+radius = 1.15
+[node name="Crawler" type="CharacterBody3D" groups=["Enemy"]]
+collision_layer = 2
+collision_mask = 1
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BodyShape")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BodyMesh")
+material_override = SubResource("Mat")
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("1")
+MaxHealth = 25.0
+MetalReward = 7
+[node name="MoveComponent" type="Node" parent="."]
+script = ExtResource("2")
+Speed = 3.8
+StopRadius = 1.35
+[node name="VisibilityComponent" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("3")
+TargetGroup = "Friendly"
+MoveComponent = NodePath("../MoveComponent")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VisibilityComponent"]
+shape = SubResource("DetectionRange")
+[node name="ContactDamage" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("4")
+Damage = 12.0
+TargetGroups = Array[String](["Friendly"])
+OneShot = false
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ContactDamage"]
+shape = SubResource("ContactRange")

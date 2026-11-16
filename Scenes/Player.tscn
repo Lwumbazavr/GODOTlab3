@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://nhyihwpwyv1x"]
+
+[ext_resource type="Script" uid="uid://bs1ntyebxwmhe" path="res://Scripts/PlayerController.cs" id="1"]
+[ext_resource type="Script" uid="uid://8hi76ufwholg" path="res://Components/HealthComponent.cs" id="2"]
+[ext_resource type="Script" uid="uid://c4atwx8o1fbeb" path="res://Components/MoveComponent.cs" id="3"]
+[ext_resource type="Script" uid="uid://jkajmbj8pkqw" path="res://Components/ShootComponent.cs" id="4"]
+[ext_resource type="PackedScene" path="res://Scenes/bullet.tscn" id="5"]
+
+[sub_resource type="CapsuleShape3D" id="Capsule"]
+radius = 0.55
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="Green"]
+albedo_color = Color(0.12, 0.9, 0.28, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh"]
+radius = 0.55
+height = 1.8
+
+[node name="Player" type="CharacterBody3D" unique_id=1006134426 groups=["Friendly"]]
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=683078955]
+shape = SubResource("Capsule")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1247520788]
+material_override = SubResource("Green")
+mesh = SubResource("CapsuleMesh")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=2119868030]
+script = ExtResource("2")
+EndsGameOnDeath = true
+
+[node name="MoveComponent" type="Node" parent="." unique_id=2088843118]
+script = ExtResource("3")
+Speed = 8.0
+
+[node name="ShootComponent" type="Node3D" parent="." unique_id=2013442881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+script = ExtResource("4")
+BulletScene = ExtResource("5")
+FireInterval = 0.25
+BulletDamage = 12.0
+BulletSpeed = 24.0
